@@ -8,18 +8,68 @@ html[data-theme="dark"] {
   --global-hover-color: #{$site-magenta};
 }
 
-// Homepage: smaller name, photo centered above the text
-.home-title {
-  font-size: 2rem;
+// Homepage: name left-aligned like other page titles; bio on the left,
+// photo (with caption) on the right, top edges aligned. Stacks on mobile.
+.home-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+
+  .home-text {
+    flex: 1 1 0;
+    min-width: 0;
+
+    > p:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .profile.profile-side {
+    flex: 0 0 32%;
+    width: auto;
+    margin: 0.3rem 0 0;
+
+    figure {
+      margin-bottom: 0;
+    }
+
+    .caption {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--global-text-color-light);
+    }
+  }
 }
 
+// Photo is first in the markup: reverse for photo-on-right
+.home-split-right {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 767.98px) {
+  .home-split,
+  .home-split-right {
+    flex-direction: column;
+    gap: 1.25rem;
+
+    .profile.profile-side {
+      flex-basis: auto;
+      width: 60%;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+  }
+}
+
+// Centered variant (profile.align: center): photo above text in a narrow column
 .profile.profile-center {
   width: 220px;
   max-width: 70%;
   margin: 0 auto 1.5rem;
 }
 
-// Homepage: narrow centered column so the name, photo, and bio share one axis
 .home-narrow {
   max-width: 560px;
   margin-left: auto;
@@ -28,4 +78,224 @@ html[data-theme="dark"] {
   .post-header {
     text-align: center;
   }
+}
+
+// No grey rule under the navbar
+.navbar {
+  border-bottom: none;
+}
+
+// Footer: a quiet row of contact icons instead of a copyright line
+.site-footer {
+  margin-top: 4rem;
+  padding: 1.5rem 0 2.5rem;
+
+  .footer-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+    font-size: 1.2rem;
+
+    a {
+      color: var(--global-text-color-light);
+      transition:
+        color 0.15s ease,
+        transform 0.15s ease;
+
+      &:hover {
+        color: var(--global-theme-color);
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+// Homepage contact links with icons
+.contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin-top: 1.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+
+    i {
+      font-size: 0.95em;
+      color: var(--global-text-color); // icons black, link text stays pink
+    }
+  }
+}
+
+// Research & projects: entries with a slim year column, no boxes
+.entries {
+  h2.area {
+    font-size: 1.4rem;
+    margin: 2.5rem 0 1.25rem;
+  }
+
+  > h2.area:first-child {
+    margin-top: 0.5rem;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .entry-year {
+    color: var(--global-text-color-light);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entry-body {
+    min-width: 0;
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 0 0 0.2rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  .entry-meta {
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .entry-foot {
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+
+  .entry-venue {
+    font-style: italic;
+    color: var(--global-theme-color);
+  }
+
+  .entry-links a {
+    font-weight: 600;
+    margin-right: 0.9rem;
+  }
+
+  @media (max-width: 575.98px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+}
+
+// Projects: small pink label, linked title with arrow, no boxes or dates
+.showcase {
+  h2.area {
+    font-size: 1.4rem;
+    margin: 2rem 0 1.5rem;
+  }
+
+  .show-item {
+    margin-bottom: 2.25rem;
+  }
+
+  .show-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+    margin-bottom: 0.2rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+
+    a {
+      color: var(--global-text-color);
+      text-decoration: none;
+
+      .arrow {
+        display: inline-block;
+        font-size: 0.85em;
+        color: var(--global-text-color-light);
+        transition:
+          transform 0.15s ease,
+          color 0.15s ease;
+      }
+
+      &:hover {
+        color: var(--global-theme-color);
+
+        .arrow {
+          color: var(--global-theme-color);
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .show-more a {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+// Typography: Inter everywhere (self-hosted, latin subset)
+$inter-font-path: "../fonts/inter";
+
+@each $weight, $style, $file in (400, normal, "inter-400"), (600, normal, "inter-600"), (700, normal, "inter-700"),
+  (400, italic, "inter-400-italic"), (700, italic, "inter-700-italic")
+{
+  @font-face {
+    font-family: "Inter";
+    src: url("#{$inter-font-path}/#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
+$inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+body {
+  font-family: $inter;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.post-title,
+.navbar-brand {
+  font-family: $inter;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }

@@ -2,7 +2,6 @@
 layout: page
 title: personal
 permalink: /personal/
-description: a little about me outside of research.
 nav: true
 nav_order: 5
 ---

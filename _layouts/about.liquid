@@ -15,8 +15,11 @@ layout: default
   </header>
 
   <article>
+    {% assign split = false %}
+    {% if page.profile and page.profile.align != 'center' %}{% assign split = true %}{% endif %}
+    {% if split %}<div class="home-split home-split-{{ page.profile.align | default: 'right' }}">{% endif %}
     {% if page.profile %}
-      <div class="profile {% if page.profile.align == 'center' %}profile-center{% elsif page.profile.align == 'left' %}float-left{% else %}float-right{% endif %}">
+      <div class="profile {% if page.profile.align == 'center' %}profile-center{% elsif split %}profile-side{% endif %}">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
           {% if page.profile.image_circular %}
@@ -29,7 +32,7 @@ layout: default
       30vw, 95vw"{% endcapture %}
           {%
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
+            caption=page.profile.caption cache_bust=true
           %}
         {% endif %}
         {% if page.profile.more_info %}
@@ -38,7 +41,8 @@ layout: default
       </div>
     {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+    <div class="clearfix{% if split %} home-text{% endif %}">{{ content }}</div>
+    {% if split %}</div>{% endif %}
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
