@@ -7,7 +7,6 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: false
-  caption: "Spring 2026 in Cambridge, surviving the wind"
 
 social: false
 
