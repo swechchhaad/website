@@ -56,9 +56,14 @@ html[data-theme="dark"] {
 
     .profile.profile-side {
       flex-basis: auto;
-      width: 60%;
-      max-width: 260px;
-      margin: 0 auto;
+      width: 100%;
+      margin: 0;
+
+      figure {
+        width: 60%;
+        max-width: 260px;
+        margin: 0 auto;
+      }
     }
   }
 }
@@ -107,6 +112,22 @@ html[data-theme="dark"] {
         transform: translateY(-2px);
       }
     }
+  }
+}
+
+// Homepage: highlighted note right under the name (e.g. PhD applications)
+.home-highlight {
+  background-color: rgba(236, 0, 140, 0.03);
+  border: 1px solid rgba(236, 0, 140, 0.15);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  strong {
+    color: var(--global-text-color);
+    font-weight: 600;
   }
 }
 

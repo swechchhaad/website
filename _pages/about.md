@@ -10,6 +10,8 @@ profile:
   caption: "Spring 2026 in Cambridge, surviving the wind"
 
 social: false
+
+highlight: "**I am applying to PhD programs in North America for Fall 2027**, looking to work at the intersection of lattice-based cryptography, privacy, and formal verification."
 ---
 
 I am a senior at BYU studying Mathematics, with a minor in Computer Science.

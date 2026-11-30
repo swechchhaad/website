@@ -38,6 +38,9 @@ layout: default
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
+        {% if page.highlight %}
+          <div class="home-highlight">{{ page.highlight | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+        {% endif %}
       </div>
     {% endif %}
 
