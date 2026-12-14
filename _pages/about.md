@@ -13,7 +13,7 @@ social: false
 highlight: "**I am applying to PhD programs in North America for Fall 2027**, looking to work at the intersection of lattice-based cryptography, privacy, and formal verification."
 ---
 
-I am a senior at BYU studying Mathematics, with a minor in Computer Science.
+I am a senior at BYU studying Mathematics and Computer Science.
 
 I’m interested in both theoretical and applied cryptography. Currently I am formalizing and evaluating cryptographic protocols for Utah's new State-Endorsed Digital Identity [(SEDI)](https://sedi.utah.gov/) framework, under the supervision of [Kent Seamons](https://cs.byu.edu/department/directories/faculty-directory/kent-seamons/).
 

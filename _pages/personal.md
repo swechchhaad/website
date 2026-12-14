@@ -13,3 +13,5 @@ I enjoy cooking, and like to try out new recipes from time to time.
 Lately I've also been interested in quantum computing, thanks to [Pritesh](https://www.linkedin.com/in/pritesh-thakur).
 
 [Shital](https://www.linkedin.com/in/shital-acharya-1a549436b) and I live, work, and pretty much do everything together.
+
+As you can probably tell, I love the color pink.

@@ -117,17 +117,13 @@ html[data-theme="dark"] {
 
 // Homepage: highlighted note right under the name (e.g. PhD applications)
 .home-highlight {
-  background-color: rgba(236, 0, 140, 0.03);
-  border: 1px solid rgba(236, 0, 140, 0.15);
-  border-radius: 8px;
-  padding: 0.8rem 1rem;
-  margin: 1.25rem 0 0;
+  margin: 1rem 0 0;
   font-size: 0.9rem;
   line-height: 1.5;
 
   strong {
-    color: var(--global-text-color);
-    font-weight: 600;
+    color: var(--global-theme-color);
+    font-weight: normal;
   }
 }
 
@@ -170,7 +166,7 @@ html[data-theme="dark"] {
   }
 
   .entry-year {
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-weight: 600;
     font-size: 0.9rem;
     padding-top: 0.2rem;
@@ -192,18 +188,19 @@ html[data-theme="dark"] {
   }
 
   .entry-meta {
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-size: 0.85rem;
     margin-bottom: 0.45rem;
   }
 
   .entry-foot {
     font-size: 0.9rem;
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
   }
 
   .entry-venue {
     font-style: italic;
+    margin-right: 0.9rem;
     color: var(--global-theme-color);
   }
 

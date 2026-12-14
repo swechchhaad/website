@@ -23,16 +23,16 @@ nav_order: 3
     font-weight: 600;
   }
   .conf-list .place {
-    color: var(--global-text-color-light, #828282);
+    color: var(--global-text-color);
   }
   .conf-list .date {
-    color: var(--global-text-color-light, #828282);
+    color: var(--global-text-color);
     white-space: nowrap;
   }
   .conf-list .tag {
     font-size: 0.8rem;
     font-style: italic;
-    color: var(--global-theme-color);
+    color: var(--global-text-color);
   }
   .conf-list .sub {
     list-style: disc;
@@ -45,7 +45,7 @@ nav_order: 3
   .conf-list .support {
     font-size: 0.85rem;
     font-style: italic;
-    color: var(--global-text-color-light, #828282);
+    color: var(--global-text-color);
   }
 </style>
 
