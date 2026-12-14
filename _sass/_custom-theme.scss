@@ -27,10 +27,20 @@ html[data-theme="dark"] {
   .profile.profile-side {
     flex: 0 0 32%;
     width: auto;
-    margin: 0.3rem 0 0;
+    margin: 0;
 
     figure {
       margin-bottom: 0;
+    }
+
+    // Slightly shorter than 3:4 so the photo + note end level with the text;
+    // trims from the bottom, keeping the head.
+    @media (min-width: 768px) {
+      img {
+        aspect-ratio: 288 / 373;
+        object-fit: cover;
+        object-position: 50% 15%;
+      }
     }
 
     .caption {
